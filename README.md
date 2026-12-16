@@ -62,6 +62,30 @@ The models use the following 13 input features:
 | `km_per_year` | Distance driven divided by age, with a minimum age of one |
 | `power_to_engine_ratio` | Maximum power divided by engine capacity |
 
+### Engineered features
+
+Notebook `04_gold_feature_engineering` derives three features from the cleaned data.
+
+**Vehicle age**, using a fixed reference year of 2026:
+
+$$
+\text{Vehicle Age} = \text{Reference Year} - \text{Manufacturing Year}
+$$
+
+**Kilometres driven per year**, with the age floored at one year so that new vehicles do not cause division by zero:
+
+$$
+\text{KM per Year} = \frac{\text{Total Kilometres Driven}}{\max(\text{Vehicle Age},\ 1)}
+$$
+
+**Power-to-engine ratio**, calculated only when engine capacity is greater than 0 (otherwise the value is left empty):
+
+$$
+\text{Power-to-Engine Ratio} = \frac{\text{Maximum Power (bhp)}}{\text{Engine Capacity (cc)}}
+$$
+
+The Streamlit app calculates `km_per_year` and `power_to_engine_ratio` the same way from the user's inputs.
+
 The project uses an 80/20 train-test split with random state 42. The recorded batch prediction table contains 1,386 test predictions. Selling price and its derived category must not be included as input features for either model.
 
 ## Data engineering
